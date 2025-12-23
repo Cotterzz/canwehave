@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can we have...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .description a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .description a:hover {
+            text-decoration: underline;
+        }
+
+        .main-content {
+            display: flex;
+            gap: 30px;
+            height: calc(100vh - 280px);
+            min-height: 500px;
+        }
+
+        .gallery-sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .gallery-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        .gallery-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .gallery-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .gallery-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .gallery-item-title {
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .main-panel {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .item-title {
+            font-size: 2.2em;
+            color: #333;
+        }
+
+        .category-icon {
+            font-size: 2.5em;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .item-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .item-description {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .gallery-sidebar {
+                width: 100%;
+                height: 200px;
+                margin-bottom: 20px;
+            }
+
+            .gallery-item {
+                display: inline-flex;
+                width: auto;
+                margin-right: 15px;
+            }
+
+            .gallery-sidebar {
+                display: flex;
+                overflow-x: auto;
+                overflow-y: hidden;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Can we have...</h1>
+            <div class="description">
+                Fantasy product ideas and things we wish we had.<br>
+                Submissions welcome please send to: <a href="mailto:submissions@canwehave.com">submissions@canwehave.com</a><br>
+                All rights reserved, for enquiries about licensing product ideas: <a href="mailto:enquiries@canwehave.com">enquiries@canwehave.com</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="gallery-sidebar" id="gallery">
+                <!-- Gallery items will be inserted here -->
+            </div>
+
+            <div class="main-panel">
+                <div class="item-header">
+                    <h2 class="item-title" id="itemTitle">Loading...</h2>
+                    <span class="category-icon" id="categoryIcon"></span>
+                </div>
+                <img src="" alt="" class="item-image" id="itemImage">
+                <p class="item-description" id="itemDescription">Loading...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure for all items
+        const galleryData = {
+            items: [
+                {
+                    id: 1,
+                    title: "Shoemouse",
+                    category: "Silly",
+                    categoryIcon: "🤡",
+                    description: "This came about because I have a huge mouse that looks like part of a shoe, and I wondered what a combination of the two would look like. Gemini didn't really seem to grasp the concept very well though.",
+                    thumbnail: "thumb1.png",
+                    image: "item1.png"
+                },
+                {
+                    id: 2,
+                    title: "Steamberry",
+                    category: "Useful",
+                    categoryIcon: "🔧",
+                    description: "I really want a way to turn my Steam Deck into a laptop or a mobile device with attached keyboard. Gemini had trouble with this though, and ended up giving me this 'Steam Berry' type thing so I went with it.",
+                    thumbnail: "thumb2.png",
+                    image: "item2.png"
+                },
+                {
+                    id: 3,
+                    title: "Dyson Axe",
+                    category: "Fantasy",
+                    categoryIcon: "🐉",
+                    description: "This was from a linkedin post, somebody was claiming that Dyson wasn't a name you'd associate with rugged hardware like an axe, so I felt compelled to see what that would look like. Sadly not really licensable in any way unless Dyson are listening",
+                    thumbnail: "thumb3.png",
+                    image: "item3.png"
+                },
+                {
+                    id: 4,
+                    title: "Cat Cuddle",
+                    category: "Lovely",
+                    categoryIcon: "❤️",
+                    description: "I was cuddling my cat this morning while she was sitting on her cat tower - and I thought, why not a purpose built cat tower for cuddles, also comforting for those that live alone and want something bigger than a cat to cuddle from time to time.",
+                    thumbnail: "thumb4.png",
+                    image: "item4.png"
+                }
+            ]
+        };
+
+        let currentItem = null;
+
+        function loadGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            // Display items in reverse order (newest first)
+            const reversedItems = [...galleryData.items].reverse();
+            
+            reversedItems.forEach((item, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.itemId = item.id;
+                
+                galleryItem.innerHTML = `
+                    <img src="${item.thumbnail}" alt="${item.title}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPj9dL3RleHQ+PC9zdmc+'">
+                    <span class="gallery-item-title">${item.title}</span>
+                `;
+                
+                galleryItem.addEventListener('click', () => selectItem(item.id));
+                gallery.appendChild(galleryItem);
+            });
+            
+            // Select the first item in the reversed list (which is the last/newest item)
+            if (reversedItems.length > 0) {
+                selectItem(reversedItems[0].id);
+            }
+        }
+
+        function selectItem(itemId) {
+            const item = galleryData.items.find(i => i.id === itemId);
+            if (!item) return;
+            
+            currentItem = item;
+            
+            // Update active state in gallery
+            document.querySelectorAll('.gallery-item').forEach(el => {
+                el.classList.remove('active');
+                if (parseInt(el.dataset.itemId) === itemId) {
+                    el.classList.add('active');
+                }
+            });
+            
+            // Update main panel
+            document.getElementById('itemTitle').textContent = item.title;
+            document.getElementById('categoryIcon').textContent = item.categoryIcon;
+            document.getElementById('itemDescription').textContent = item.description;
+            
+            const imgElement = document.getElementById('itemImage');
+            imgElement.src = item.image;
+            imgElement.alt = item.title;
+            imgElement.onerror = function() {
+                this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZSBub3QgZm91bmQ8L3RleHQ+PC9zdmc+';
+            };
+        }
+
+        // Initialize the gallery when page loads
+        document.addEventListener('DOMContentLoaded', loadGallery);
+    </script>
+</body>
+</html>

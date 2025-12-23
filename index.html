@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Can we have...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .header {
+            padding: 2rem;
+            background-color: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .description a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .description a:hover {
+            text-decoration: underline;
+        }
+
+        .main-container {
+    display: flex;
+    position: absolute;
+    top: 180px; /* Adjust this if needed based on your header actual height */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+        .gallery-sidebar {
+            width: 300px;
+            background-color: white;
+            border-right: 1px solid #e0e0e0;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .gallery-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .gallery-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .gallery-item.active {
+            background-color: #e3f2fd;
+        }
+
+        .gallery-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 1rem;
+        }
+
+        .gallery-item-title {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .item-display {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            background-color: #fafafa;
+        }
+
+        .item-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .item-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            flex: 1;
+        }
+
+        .category-icon {
+            font-size: 2rem;
+            margin-left: 1rem;
+        }
+
+        .item-image {
+            width: 100%;
+            max-width: 1080px;
+            height: auto;
+            border-radius: 8px;
+            margin: 2rem auto;
+            display: block;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .item-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-top: 2rem;
+        }
+
+        /* Scrollbar styling */
+        .gallery-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+
+        .gallery-sidebar::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Can we have...</h1>
+        <div class="description">
+            Fantasy product ideas and things we wish we had.<br>
+            Submissions welcome please send to: <a href="mailto:submissions@canwehave.com">submissions@canwehave.com</a><br>
+            All rights reserved, for enquiries about licensing product ideas: <a href="mailto:enquiries@canwehave.com">enquiries@canwehave.com</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="gallery-sidebar" id="gallery">
+            <!-- Gallery items will be inserted here -->
+        </div>
+        <div class="item-display">
+            <div class="item-content" id="itemDisplay">
+                <!-- Item details will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structure for all items
+        const galleryData = {
+            items: [
+                {
+                    id: 1,
+                    title: "Shoemouse",
+                    category: "Silly",
+                    categoryIcon: "🤡",
+                    thumbnail: "thumb1.png",
+                    image: "item1.png",
+                    description: "This came about because I have a huge mouse that looks like part of a shoe, and I wondered what a combination of the two would look like. Gemini didn't really seem to grasp the concept very well though."
+                },
+                {
+                    id: 2,
+                    title: "Steamberry",
+                    category: "Useful",
+                    categoryIcon: "🔧",
+                    thumbnail: "thumb2.png",
+                    image: "item2.png",
+                    description: "I really want a way to turn my Steam Deck into a laptop or a mobile device with attached keyboard. Gemini had trouble with this though, and ended up giving me this 'Steam Berry' type thing so I went with it."
+                },
+                {
+                    id: 3,
+                    title: "Dyson Axe",
+                    category: "Fantasy",
+                    categoryIcon: "🐉",
+                    thumbnail: "thumb3.png",
+                    image: "item3.png",
+                    description: "This was from a linkedin post, somebody was claiming that Dyson wasn't a name you'd associate with rugged hardware like an axe, so I felt compelled to see what that would look like. Sadly not really licensable in any way unless Dyson are listening"
+                },
+                {
+                    id: 4,
+                    title: "Cat Cuddle",
+                    category: "Lovely",
+                    categoryIcon: "❤️",
+                    thumbnail: "thumb4.png",
+                    image: "item4.png",
+                    description: "I was cuddling my cat this morning while she was sitting on her cat tower - and I thought, why not a purpose built cat tower for cuddles, also comforting for those that live alone and want something bigger than a cat to cuddle from time to time."
+                }
+            ]
+        };
+
+        // Function to display an item
+        function displayItem(item) {
+            const itemDisplay = document.getElementById('itemDisplay');
+            itemDisplay.innerHTML = `
+                <div class="item-header">
+                    <h2 class="item-title">${item.title}</h2>
+                    <span class="category-icon" title="${item.category}">${item.categoryIcon}</span>
+                </div>
+                <img src="${item.image}" alt="${item.title}" class="item-image">
+                <p class="item-description">${item.description}</p>
+            `;
+        }
+
+        // Function to set active gallery item
+        function setActiveGalleryItem(itemId) {
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-item-id="${itemId}"]`).classList.add('active');
+        }
+
+        // Function to initialize gallery
+        function initializeGallery() {
+            const gallery = document.getElementById('gallery');
+            
+            // Display items in reverse order (most recent first)
+            const reversedItems = [...galleryData.items].reverse();
+            
+            reversedItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.setAttribute('data-item-id', item.id);
+                galleryItem.innerHTML = `
+                    <img src="${item.thumbnail}" alt="${item.title}">
+                    <div class="gallery-item-title">${item.title}</div>
+                `;
+                
+                galleryItem.addEventListener('click', () => {
+                    displayItem(item);
+                    setActiveGalleryItem(item.id);
+                });
+                
+                gallery.appendChild(galleryItem);
+            });
+            
+            // Display the last item (most recent) by default
+            const mostRecentItem = galleryData.items[galleryData.items.length - 1];
+            displayItem(mostRecentItem);
+            setActiveGalleryItem(mostRecentItem.id);
+        }
+
+        // Initialize the gallery when the page loads
+        document.addEventListener('DOMContentLoaded', initializeGallery);
+    </script>
+</body>
+</html>

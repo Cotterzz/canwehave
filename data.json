@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "title": "Shoemouse",
+      "category": "Silly",
+      "categoryIcon": "🤡",
+      "thumbnail": "thumb1.png",
+      "image": "item1.png",
+      "description": "This came about because I have a huge mouse that looks like part of a shoe, and I wondered what a combination of the two would look like. Gemini didn't really seem to grasp the concept very well though."
+    },
+    {
+      "id": 2,
+      "title": "Steamberry",
+      "category": "Useful",
+      "categoryIcon": "🔧",
+      "thumbnail": "thumb2.png",
+      "image": "item2.png",
+      "description": "I really want a way to turn my Steam Deck into a laptop or a mobile device with attached keyboard. Gemini had trouble with this though, and ended up giving me this 'Steam Berry' type thing so I went with it."
+    },
+    {
+      "id": 3,
+      "title": "Dyson Axe",
+      "category": "Fantasy",
+      "categoryIcon": "🐉",
+      "thumbnail": "thumb3.png",
+      "image": "item3.png",
+      "description": "This was from a linkedin post, somebody was claiming that Dyson wasn't a name you'd associate with rugged hardware like an axe, so I felt compelled to see what that would look like. Sadly not really licensable in any way unless Dyson are listening"
+    },
+    {
+      "id": 4,
+      "title": "Cat Cuddle",
+      "category": "Lovely",
+      "categoryIcon": "❤️",
+      "thumbnail": "thumb4.png",
+      "image": "item4.png",
+      "description": "I was cuddling my cat this morning while she was sitting on her cat tower - and I thought, why not a purpose built cat tower for cuddles, also comforting for those that live alone and want something bigger than a cat to cuddle from time to time."
+    }
+  ]
+}
